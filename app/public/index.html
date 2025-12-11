@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab5 - V1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">🧾 Lab5 - V1</h1>
+    <p class="subtitle">Une mini application Node.js + MongoDB sur Kubernetes</p>
+
+    <div class="content">
+      <!-- Formulaire -->
+      <div class="card form-card">
+        <h2>Ajouter une donnée</h2>
+        <form id="dataForm">
+          <label for="name">Nom</label>
+          <input type="text" id="name" name="name" placeholder="Entrez votre nom" required />
+          
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Entrez votre email" required />
+          
+          <button type="submit">💾 Enregistrer</button>
+        </form>
+      </div>
+
+      <!-- Données enregistrées -->
+      <div class="card data-card">
+        <h2>📄 Données enregistrées</h2>
+        <ul id="dataList">
+          <li>Aucune donnée enregistrée</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

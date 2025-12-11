@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: ichrakyhy/lab5-h:v8
+        ports:
+        - containerPort: 3000
+        env:
+        - name: API_URL
+          value: "http://10.0.0.2:30001/api"
+        - name: PORT
+          value: "3000"
+        - name: MONGO_HOST
+          value: "db-service"          # Le nom du service Mongo interne
+        - name: MONGO_PORT
+          value: "27017"
+        - name: MONGO_DB
+          value: "labdb1"

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+spec:
+  selector:
+    app: backend      # doit correspondre au label de ton Deployment backend
+  type: NodePort      # expose le service sur un port du node
+  ports:
+    - protocol: TCP
+      port: 3000       # port interne du service
+      targetPort: 3000 # port du container backend
+      nodePort: 30001  # port sur le node pour y accéder depuis le navigateur
